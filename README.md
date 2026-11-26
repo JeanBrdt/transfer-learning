@@ -52,7 +52,7 @@ Sur Colab, redémarrer la session après l'installation (Exécution > Redémarre
 Depuis la racine du dépôt :
 
 ```bash
-python -m transfer_forest.run S1        # ou S5
+python -m transfer_forest.run S1        # ou S2, S5
 ```
 
 Le moteur (`transfer_forest/run.py`) fait tout, de bout en bout : découpage test / réserve,
@@ -120,6 +120,16 @@ pannes ratées.
   le test ou dans la réserve (130 moteurs chacun).
 - **Données** : `data/cmapss/train_FD001.txt.gz` et `train_FD002.txt.gz`, tirés de l'archive
   CMAPSSData du NASA Prognostics Data Repository (« Turbofan Engine Degradation Simulation »).
+
+## Scénario S2 : Landmine (`transfer_forest/data/s2_landmine.py`)
+
+Détection de mines (Duke, Xue et al. 2007) : 29 champs, 9 variables par objet détecté,
+classe `mine` (environ 6 %) ou `leurre`. Note principale : BER ; `fnr_critical` est la part des mines ratées.
+
+- **Source** : champs 1 à 15, fortement végétalisés.
+- **Cible** : champs 16 à 29, terrain nu ou désert. Pas de `groups_t` : le test est tiré au hasard
+  et stratifié dans la cible, comme chez Segev et al.
+- **Données** : `LandmineData.mat` (archive `LandmineData.zip` de Duke) à placer dans `data/landmine/`.
 
 ## Découpage des données (`transfer_forest/splits.py`)
 
