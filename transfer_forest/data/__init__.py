@@ -4,9 +4,10 @@ Ajouter un scénario = ajouter son chargeur au dictionnaire ci-dessous.
 """
 from transfer_forest.contracts import Scenario
 from transfer_forest.data.s1_letter import load_s1
+from transfer_forest.data.s3_mnist import load_s3
 from transfer_forest.data.s5_cmapss import load_s5
 
-LOADERS = {"S1": load_s1, "S5": load_s5}
+LOADERS = {"S1": load_s1, "S3": load_s3, "S5": load_s5}
 
 
 def load_scenarios(name: str) -> list[Scenario]:
