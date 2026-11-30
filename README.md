@@ -52,7 +52,7 @@ Sur Colab, redémarrer la session après l'installation (Exécution > Redémarre
 Depuis la racine du dépôt :
 
 ```bash
-python -m transfer_forest.run S1        # ou S5
+python -m transfer_forest.run S1        # ou S0, S5, S6
 ```
 
 Le moteur (`transfer_forest/run.py`) fait tout, de bout en bout : découpage test / réserve,
@@ -88,9 +88,10 @@ Les méthodes disponibles sont dans `METHODS` : les références sans transfert 
 `Union`, `Oracle`), le transfert par repondération `Union-P` et les méthodes de Segev et al.
 (`Relab`, `SER`, `STRUT`, `MIX`, `SER*`, `STRUT*`).
 
-Scénarios disponibles : `S1` (Letter) et `S6` (HHAR).
+Scénarios disponibles : `S0` (banc d'essai synthétique, six scénarios `S0a` à `S0f`), `S1` (Letter), `S5` (C-MAPSS) et `S6` (HHAR).
 
 Les notebooks d'expériences sont dans `notebooks/` :
+- `experience_s0.ipynb` : le banc d'essai synthétique S0, les frontières apprises par chaque méthode selon le décalage ;
 - `experience_s5.ipynb` : le scénario S5 (C-MAPSS) et l'interprétation de ses résultats ;
 - `experience_references_s1.ipynb` : les références sans transfert sur S1 ;
 - `experience_transfert_s1.ipynb` : toutes les méthodes de `METHODS` face aux références sur S1. Les résultats sont enregistrés dans `results/s1_transfert.csv` : en relançant, seules les combinaisons manquantes sont calculées.
@@ -106,6 +107,34 @@ transfer-forest/
 ├── transfer_forest/  # le package
 └── pyproject.toml
 ```
+
+## Scénario S0 : banc d'essai synthétique (`transfer_forest/data/s0_synthetic.py`)
+
+Des points tirés uniformément dans [0, 1]², deux classes : `dedans` si le point tombe dans une
+zone, `dehors` sinon. La zone de référence est un rectangle centré de 0,5 × 0,3 (15 % de points
+dedans), un rectangle plutôt qu'un disque pour que la rotation compte. La source (2 000 points)
+utilise cette zone ; la cible (2 000 points) subit l'un des six décalages du protocole. Le concept
+étant connu, on peut tracer les frontières apprises par chaque méthode.
+
+```bash
+python -m transfer_forest.run S0     # les six scénarios, environ 7 min sur 8 cœurs
+```
+
+| Scénario | Décalage | Intensité par défaut |
+|---|---|---|
+| `S0a` | translation : la zone glisse vers la droite | d = 0,25 |
+| `S0b` | division : la zone est coupée en deux moitiés écartées | écart de 0,25 |
+| `S0c` | dilatation : la zone est agrandie | côtés × 1,5 |
+| `S0d` | rotation : la zone tourne autour de son centre | θ = 45° |
+| `S0e` | proportions : même zone, plus de points dedans | 15 % → 50 % |
+| `S0f` | sélection : même zone, 70 % des points cibles tirés près d'un coin de la zone | f = 0,7 |
+
+- **Une famille, six scénarios** : `load_scenarios("S0")` les renvoie tous (`family="S0"`), et le
+  moteur écrit `results/S0a.csv`, `S0a_summary.csv`, etc.
+- **Autre intensité** : `make_s0("d", 30)` fabrique la rotation de 30° (scénario `S0d_30`).
+  L'intensité 0 redonne la source. La zone source et la zone cible sont dans `scn.params`.
+- **Budgets** : n_T va de 20 à 400 exemples, et la réserve de la cible (1 000) contient le plus gros.
+- **Données** : aucune, tout est généré (graine fixe `SEED`).
 
 ## Scénario S5 : C-MAPSS (`transfer_forest/data/s5_cmapss.py`)
 
