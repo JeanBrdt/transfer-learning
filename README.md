@@ -52,7 +52,7 @@ Sur Colab, redémarrer la session après l'installation (Exécution > Redémarre
 Depuis la racine du dépôt :
 
 ```bash
-python -m transfer_forest.run S1        # ou S0, S2, S5, S6
+python -m transfer_forest.run S1        # ou S0, S2, S3, S4, S5, S6
 ```
 
 Le moteur (`transfer_forest/run.py`) fait tout, de bout en bout : découpage test / réserve,
@@ -88,11 +88,13 @@ Les méthodes disponibles sont dans `METHODS` : les références sans transfert 
 `Union`, `Oracle`), le transfert par repondération `Union-P` et les méthodes de Segev et al.
 (`Relab`, `SER`, `STRUT`, `MIX`, `SER*`, `STRUT*`).
 
-Scénarios disponibles : `S0` (banc d'essai synthétique, six scénarios `S0a` à `S0f`), `S1` (Letter), `S2` (Landmine), `S5` (C-MAPSS) et `S6` (HHAR).
+Scénarios disponibles : `S0` (banc d'essai synthétique, six scénarios `S0a` à `S0f`), `S1` (Letter), `S2` (Landmine), `S3` (MNIST), `S4` (Gas Sensor Array Drift), `S5` (C-MAPSS) et `S6` (HHAR).
 
 Les notebooks d'expériences sont dans `notebooks/` :
+- `demo_s1.ipynb` : la démonstration complète sur S1 (Letter), du décalage aux conclusions ;
 - `experience_s0.ipynb` : le banc d'essai synthétique S0, les frontières apprises par chaque méthode selon le décalage ;
-- `experience_s5.ipynb` : le scénario S5 (C-MAPSS) et l'interprétation de ses résultats ;
+- `experience_s3.ipynb`, `experience_s4.ipynb`, `experience_s5.ipynb`, `experience_s6.ipynb` : un scénario chacun, du décalage au bilan ;
+- `exploration_donnees_s4.ipynb` : l'exploration des données de S4, lot par lot ;
 - `experience_references_s1.ipynb` : les références sans transfert sur S1 ;
 - `experience_transfert_s1.ipynb` : toutes les méthodes de `METHODS` face aux références sur S1. Les résultats sont enregistrés dans `results/s1_transfert.csv` : en relançant, seules les combinaisons manquantes sont calculées.
 
@@ -135,6 +137,37 @@ python -m transfer_forest.run S0     # les six scénarios, environ 7 min sur 8 c
   L'intensité 0 redonne la source. La zone source et la zone cible sont dans `scn.params`.
 - **Budgets** : n_T va de 20 à 400 exemples, et la réserve de la cible (1 000) contient le plus gros.
 - **Données** : aucune, tout est généré (graine fixe `SEED`).
+
+## Scénario S2 : Landmine (`transfer_forest/data/s2_landmine.py`)
+
+Détection de mines (Duke, Xue et al. 2007) : 29 champs, 9 variables par objet détecté,
+classe `mine` (environ 6 %) ou `leurre`. Note principale : BER ; `fnr_critical` est la part des mines ratées.
+
+- **Source** : champs 1 à 15, fortement végétalisés.
+- **Cible** : champs 16 à 29, terrain nu ou désert. Pas de `groups_t` : le test est tiré au hasard
+  et stratifié dans la cible, comme chez Segev et al.
+- **Données** : `data/landmine/LandmineData.mat` (archive `LandmineData.zip` de Duke), versionné.
+
+## Scénario S3 : MNIST (`transfer_forest/data/s3_mnist.py`)
+
+Chiffres manuscrits de 28 × 28 pixels (784 variables), 10 classes ; note : taux d'erreur. Comme
+Segev et al., la source simule un capteur basse résolution.
+
+- **Source** : 10 000 images en basse résolution (blocs de 4 × 4 pixels moyennés).
+- **Cible** : 10 000 autres images, à la résolution d'origine.
+- **Données** : non versionnées. Placer les quatre fichiers IDX de MNIST (`train-images`,
+  `train-labels`, `t10k-images`, `t10k-labels`) dans `data/mnist/` ; sans eux, le scénario ne se
+  charge pas et ses deux tests échouent.
+
+## Scénario S4 : Gas Sensor Array Drift (`transfer_forest/data/s4_sensor.py`)
+
+16 capteurs chimiques (128 variables) reconnaissent 6 gaz ; mesures étalées sur 36 mois (UCI
+n° 224). La réponse des capteurs dérive avec le temps ; note : BER.
+
+- **Source** : lots 1 et 2, les 10 premiers mois (1 689 mesures).
+- **Cible** : lots 3 à 10, mois 11 à 36 (12 221 mesures). Budgets : 17 à 338 mesures étiquetées.
+- **Données** : `data/gas_sensor_drift/batch1.dat.gz` à `batch10.dat.gz` (format svmlight,
+  compressés), lus directement par scikit-learn.
 
 ## Scénario S5 : C-MAPSS (`transfer_forest/data/s5_cmapss.py`)
 
@@ -184,15 +217,6 @@ python -m transfer_forest.run S6
 ```bash
 python -m transfer_forest.data.s6_hhar    # 3 Go à lire, quelques minutes
 ```
-## Scénario S2 : Landmine (`transfer_forest/data/s2_landmine.py`)
-
-Détection de mines (Duke, Xue et al. 2007) : 29 champs, 9 variables par objet détecté,
-classe `mine` (environ 6 %) ou `leurre`. Note principale : BER ; `fnr_critical` est la part des mines ratées.
-
-- **Source** : champs 1 à 15, fortement végétalisés.
-- **Cible** : champs 16 à 29, terrain nu ou désert. Pas de `groups_t` : le test est tiré au hasard
-  et stratifié dans la cible, comme chez Segev et al.
-- **Données** : `LandmineData.mat` (archive `LandmineData.zip` de Duke) à placer dans `data/landmine/`.
 
 ## Découpage des données (`transfer_forest/splits.py`)
 
