@@ -85,8 +85,11 @@ ce qu'elle est : elle a ses propres gains G_Tgt et G_ref.
 | moteur | `run.py` | l'expérience complète |
 
 Les méthodes disponibles sont dans `METHODS` : les références sans transfert (`Src`, `Tgt`,
-`Union`, `Oracle`), le transfert par repondération `Union-P` et les méthodes de Segev et al.
-(`Relab`, `SER`, `STRUT`, `MIX`, `SER*`, `STRUT*`).
+`Union`, `Oracle`), le transfert par repondération `Union-P`, les méthodes de Segev et al.
+(`Relab`, `SER`, `STRUT`, `MIX`, `SER*`, `STRUT*`) et les méthodes qui corrigent la forêt source
+sans la modifier (`methods/correction.py`) : `TLSRF` (Li et Paul, 2025 : forêt de correction des
+résidus, variables tirées selon leur covariance de distance) et `TransRF` (Gu, Han et Duan, 2023 :
+quatre forêts cibles combinées par régression linéaire, traduction de leur code R).
 
 Scénarios disponibles : `S0` (banc d'essai synthétique, six scénarios `S0a` à `S0f`), `S1` (Letter), `S2` (Landmine), `S3` (MNIST), `S4` (Gas Sensor Array Drift), `S5` (C-MAPSS) et `S6` (HHAR).
 
