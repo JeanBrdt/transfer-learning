@@ -6,3 +6,4 @@ results/
 # HHAR : ni les fichiers bruts (3,3 Go) ni les résumés intermédiaires ; seul le cache des fenêtres se partage
 data/hhar/*
 !data/hhar/windows.csv.gz
+data/mnist/
