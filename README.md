@@ -52,7 +52,7 @@ Sur Colab, redémarrer la session après l'installation (Exécution > Redémarre
 Depuis la racine du dépôt :
 
 ```bash
-python -m transfer_forest.run S1        # ou S0, S5, S6
+python -m transfer_forest.run S1        # ou S0, S2, S5, S6
 ```
 
 Le moteur (`transfer_forest/run.py`) fait tout, de bout en bout : découpage test / réserve,
@@ -88,7 +88,7 @@ Les méthodes disponibles sont dans `METHODS` : les références sans transfert 
 `Union`, `Oracle`), le transfert par repondération `Union-P` et les méthodes de Segev et al.
 (`Relab`, `SER`, `STRUT`, `MIX`, `SER*`, `STRUT*`).
 
-Scénarios disponibles : `S0` (banc d'essai synthétique, six scénarios `S0a` à `S0f`), `S1` (Letter), `S5` (C-MAPSS) et `S6` (HHAR).
+Scénarios disponibles : `S0` (banc d'essai synthétique, six scénarios `S0a` à `S0f`), `S1` (Letter), `S2` (Landmine), `S5` (C-MAPSS) et `S6` (HHAR).
 
 Les notebooks d'expériences sont dans `notebooks/` :
 - `experience_s0.ipynb` : le banc d'essai synthétique S0, les frontières apprises par chaque méthode selon le décalage ;
@@ -184,6 +184,15 @@ python -m transfer_forest.run S6
 ```bash
 python -m transfer_forest.data.s6_hhar    # 3 Go à lire, quelques minutes
 ```
+## Scénario S2 : Landmine (`transfer_forest/data/s2_landmine.py`)
+
+Détection de mines (Duke, Xue et al. 2007) : 29 champs, 9 variables par objet détecté,
+classe `mine` (environ 6 %) ou `leurre`. Note principale : BER ; `fnr_critical` est la part des mines ratées.
+
+- **Source** : champs 1 à 15, fortement végétalisés.
+- **Cible** : champs 16 à 29, terrain nu ou désert. Pas de `groups_t` : le test est tiré au hasard
+  et stratifié dans la cible, comme chez Segev et al.
+- **Données** : `LandmineData.mat` (archive `LandmineData.zip` de Duke) à placer dans `data/landmine/`.
 
 ## Découpage des données (`transfer_forest/splits.py`)
 
