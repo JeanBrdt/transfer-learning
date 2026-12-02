@@ -1,6 +1,5 @@
 __pycache__/
 .venv/
-results/
 .pytest_cache/
 *.egg-info/
 # HHAR : ni les fichiers bruts (3,3 Go) ni les résumés intermédiaires ; seul le cache des fenêtres se partage
