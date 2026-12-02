@@ -1,0 +1,2 @@
+scenario,auc_domain,auc_domain_sd,auc_domain_excl,prop_gap,domain_gap,n_S,n_target,K,d
+S1,1.0,0.0,0.979559554523526,0.49170523359053386,0.5158586745263869,10822,9178,26,16

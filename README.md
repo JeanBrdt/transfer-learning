@@ -107,7 +107,8 @@ Les notebooks d'expériences sont dans `notebooks/` :
 transfer-forest/
 ├── data/             # données des scénarios
 ├── notebooks/        # notebooks d'expériences
-├── results/          # résultats du moteur et des notebooks (ignoré par git, créé au besoin)
+├── results/          # résultats des campagnes, versionnés (S1, S4, S5)
+├── results_methodes_12_13/   # campagne TLSRF et TransRF (avec Src, Tgt, Union)
 ├── tests/            # tests (pytest)
 ├── transfer_forest/  # le package
 └── pyproject.toml
