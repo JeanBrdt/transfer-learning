@@ -22,6 +22,7 @@ def plot_scores(results: pd.DataFrame, metric: str, path) -> None:
             curve = r.groupby("n_T")[metric]
             ax.errorbar(curve.mean().index, curve.mean(), yerr=curve.std(), marker="o", capsize=3,
                         label=name)
+    ax.set_ylim(bottom=0)                                # une note n'est jamais négative : on coupe l'axe à 0
     ax.set(xscale="log", xlabel="$n_T$ : exemples cibles étiquetés",
            ylabel=f"{metric} sur le test cible", title="Note moyenne (± écart type sur les graines)")
     ax.legend(ncol=2, fontsize="small")

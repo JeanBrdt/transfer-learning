@@ -18,7 +18,10 @@ Sorties (dans results/ par défaut) :
     <S>.csv            une ligne par (graine, budget, méthode) : notes, temps, version du code
     <S>_summary.csv    par (budget, méthode) : gains, IC, victoires, p-valeurs, synthèse
     <S>_shift.csv      le décalage du scénario
+    <S>_timing.csv     par méthode : temps d'apprentissage et de prédiction, poids, rechargement
     <S>_scores.png, <S>_gains.png
+    <F>_timing.csv     pour une famille de plusieurs scénarios (S0) : le même tableau, calculé
+                       sur les lignes de tous ses scénarios réunies
 """
 import argparse
 import io
@@ -133,7 +136,10 @@ def run(family: str, methods=None, n_jobs: int = -1, out: Path = RESULTS) -> pd.
         print(f"{scn.name} : {len(results)} expériences en {time.perf_counter() - start:.0f} s, "
               f"résultats dans {out}/")
         all_results.append(results)
-    return pd.concat(all_results, ignore_index=True)
+    all_results = pd.concat(all_results, ignore_index=True)
+    if all_results["scenario"].nunique() > 1:   # famille de plusieurs scénarios (S0) : le coût sur toutes leurs lignes
+        timing_table(all_results).to_csv(out / f"{family}_timing.csv")
+    return all_results
 
 
 if __name__ == "__main__":

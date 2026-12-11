@@ -137,6 +137,8 @@ python -m transfer_forest.run S0     # les six scénarios, environ 7 min sur 8 c
 
 - **Une famille, six scénarios** : `load_scenarios("S0")` les renvoie tous (`family="S0"`), et le
   moteur écrit `results/S0a.csv`, `S0a_summary.csv`, etc.
+- **Coût sur toute la famille** : `results/S0_timing.csv`, mêmes colonnes que `S0a_timing.csv`,
+  calculé sur les lignes des six scénarios réunies (toutes graines, tous budgets).
 - **Autre intensité** : `make_s0("d", 30)` fabrique la rotation de 30° (scénario `S0d_30`).
   L'intensité 0 redonne la source. La zone source et la zone cible sont dans `scn.params`.
 - **Budgets** : n_T va de 20 à 400 exemples, et la réserve de la cible (1 000) contient le plus gros.
